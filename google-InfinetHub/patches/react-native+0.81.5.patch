@@ -1,0 +1,119 @@
+diff --git a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/statusbar/StatusBarModule.kt b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/statusbar/StatusBarModule.kt
+index dbae14c..07633da 100644
+--- a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/statusbar/StatusBarModule.kt
++++ b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/statusbar/StatusBarModule.kt
+@@ -35,6 +35,13 @@ internal class StatusBarModule(reactContext: ReactApplicationContext?) :
+   @Suppress("DEPRECATION")
+   override fun getTypedExportedConstants(): Map<String, Any> {
+     val currentActivity = reactApplicationContext.currentActivity
++    // Avoid deprecated color APIs on Android 15+; return defaults instead.
++    if (Build.VERSION.SDK_INT >= 35) {
++      return mapOf(
++          HEIGHT_KEY to PixelUtil.toDIPFromPixel(getStatusBarHeightPx(currentActivity).toFloat()),
++          DEFAULT_BACKGROUND_COLOR_KEY to "#000000",
++      )
++    }
+     val statusBarColor =
+         currentActivity?.window?.statusBarColor?.let { color ->
+           String.format("#%06X", 0xFFFFFF and color)
+@@ -47,6 +54,11 @@ internal class StatusBarModule(reactContext: ReactApplicationContext?) :
+ 
+   @Suppress("DEPRECATION")
+   override fun setColor(colorDouble: Double, animated: Boolean) {
++    if (Build.VERSION.SDK_INT >= 35) {
++      FLog.w(ReactConstants.TAG, "StatusBarModule: Ignored setColor on Android 15+")
++      return
++    }
++
+     val color = colorDouble.toInt()
+     val activity = reactApplicationContext.getCurrentActivity()
+     if (activity == null) {
+@@ -83,6 +95,11 @@ internal class StatusBarModule(reactContext: ReactApplicationContext?) :
+ 
+   override fun setTranslucent(translucent: Boolean) {
+     val activity = reactApplicationContext.getCurrentActivity()
++    if (Build.VERSION.SDK_INT >= 35) {
++      FLog.w(ReactConstants.TAG, "StatusBarModule: Ignored setTranslucent on Android 15+")
++      return
++    }
++
+     if (activity == null) {
+       FLog.w(
+           ReactConstants.TAG,
+diff --git a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/WindowUtil.kt b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/WindowUtil.kt
+index 60f2a94..359a3da 100644
+--- a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/WindowUtil.kt
++++ b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/views/view/WindowUtil.kt
+@@ -106,25 +106,30 @@ internal fun Window.enableEdgeToEdge() {
+   WindowCompat.setDecorFitsSystemWindows(this, false)
+ 
+   val isDarkMode = UiModeUtils.isDarkMode(context)
++  val isAndroid15Plus = Build.VERSION.SDK_INT >= 35
+ 
+   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+     isStatusBarContrastEnforced = false
+     isNavigationBarContrastEnforced = true
+   }
+ 
+-  statusBarColor = Color.TRANSPARENT
+-  navigationBarColor =
+-      when {
+-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> Color.TRANSPARENT
+-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !isDarkMode -> LightNavigationBarColor
+-        else -> DarkNavigationBarColor
+-      }
++  // On Android 15+ avoid deprecated direct bar color setters; rely on insets appearance only.
++  if (!isAndroid15Plus) {
++    statusBarColor = Color.TRANSPARENT
++    navigationBarColor =
++        when {
++          Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> Color.TRANSPARENT
++          Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !isDarkMode -> LightNavigationBarColor
++          else -> DarkNavigationBarColor
++        }
++  }
+ 
+   WindowInsetsControllerCompat(this, decorView).run {
+     isAppearanceLightNavigationBars = !isDarkMode
+   }
+ 
+-  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
++  // Avoid deprecated cutout layout modes on Android 15+; rely on default edge-to-edge behavior.
++  if (!isAndroid15Plus && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+     attributes.layoutInDisplayCutoutMode =
+         when {
+           Build.VERSION.SDK_INT >= Build.VERSION_CODES.R ->
+@@ -132,6 +137,7 @@ internal fun Window.enableEdgeToEdge() {
+           else -> WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+         }
+   }
++  }
+ }
+ 
+ internal fun Window.disableEdgeToEdge() {
+diff --git a/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h b/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h
+index bb59351..c4c7113 100644
+--- a/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h
++++ b/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h
+@@ -9,6 +9,7 @@
+ 
+ #include <array>
+ #include <unordered_map>
++#include <sstream>
+ 
+ #include <glog/logging.h>
+ #include <react/debug/react_native_expect.h>
+@@ -76,8 +77,11 @@ inline folly::dynamic toDynamic(const YGValue& dimension) {
+       return "stretch";
+     case YGUnitPoint:
+       return dimension.value;
+-    case YGUnitPercent:
+-      return std::format("{}%", dimension.value);
++    case YGUnitPercent: {
++      std::ostringstream ss;
++      ss << dimension.value << "%";
++      return ss.str();
++    }
+   }
+ 
+   return nullptr;

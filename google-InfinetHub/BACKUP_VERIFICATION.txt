@@ -1,0 +1,36 @@
+ANDROID FILES BACKUP VERIFICATION
+==================================
+
+Backup Location: android.backup/
+Created: $(date)
+
+BACKED UP FILES:
+----------------
+✅ Entire android/ folder (full backup)
+✅ MainActivity.kt (custom window/immersive mode code)
+✅ MainApplication.kt
+✅ build.gradle (custom patchReactNativeFormatCache tasks + configurations)
+✅ proguard-rules.pro (custom ProGuard rules)
+✅ gradle.properties (NDK version, custom settings)
+✅ AndroidManifest.xml (custom permissions/configurations)
+✅ All other native Android files
+
+NOT BACKED UP (Safe to regenerate):
+-----------------------------------
+- Generated icon files (.webp in mipmap-*/) - will be regenerated with new icon
+- Build artifacts (build/, .gradle/) - will be regenerated
+- Keystore files (using Google Play managed signing)
+
+RESTORE COMMAND:
+----------------
+After running: npx expo prebuild --platform android --clean
+
+Run this to restore custom files:
+  ./RESTORE_CUSTOM_FILES.sh
+
+Or manually restore:
+  cp android.backup/app/src/main/java/services/infinet/hub/MainActivity.kt android/app/src/main/java/services/infinet/hub/
+  cp android.backup/app/build.gradle android/app/build.gradle
+  cp android.backup/app/proguard-rules.pro android/app/proguard-rules.pro
+  cp android.backup/gradle.properties android/gradle.properties
+

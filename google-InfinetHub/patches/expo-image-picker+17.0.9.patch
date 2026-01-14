@@ -1,0 +1,24 @@
+diff --git a/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ExpoCropImageUtils.kt b/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ExpoCropImageUtils.kt
+index a876bbc..564b418 100644
+--- a/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ExpoCropImageUtils.kt
++++ b/node_modules/expo-image-picker/android/src/main/java/expo/modules/imagepicker/ExpoCropImageUtils.kt
+@@ -1,5 +1,7 @@
+ package expo.modules.imagepicker
+ 
++import android.os.Build
++
+ import android.graphics.Color
+ import android.util.TypedValue
+ import com.canhub.cropper.CropImageOptions
+@@ -81,6 +83,11 @@ object ExpoCropImageUtils {
+     toolbarColor: Int,
+     isNight: Boolean
+   ) {
++    window.statusBarColor = toolbarColor
++    // Avoid deprecated setters on Android 15+; rely on default edge-to-edge behavior.
++    if (Build.VERSION.SDK_INT >= 35) {
++      return
++    }
+     window.statusBarColor = toolbarColor
+     WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !isNight
+   }

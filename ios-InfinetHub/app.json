@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "InfiNet",
+    "slug": "infinet-hub",
+    "version": "1.1",
+    "orientation": "portrait",
+    "icon": "./assets/images/app-icon-ios.png",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "splash": {
+      "image": "./assets/images/infisplash.jpg",
+      "backgroundColor": "#FFFFFF",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "bundleIdentifier": "services.infinet.hub",
+      "supportsTablet": true,
+      "buildNumber": "20",
+      "deploymentTarget": "15.1",
+      "infoPlist": {
+        "LSMinimumSystemVersion": "15.1",
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMicrophoneUsageDescription": "We need access to your microphone to record voice messages for the AI assistant.",
+        "NSCameraUsageDescription": "We need access to your camera to take photos for image generation.",
+        "NSPhotoLibraryUsageDescription": "We need access to your photo library to save QR codes and select images.",
+        "NSPhotoLibraryAddUsageDescription": "We need access to save QR codes to your photo library.",
+        "NSUserNotificationsUsageDescription": "We need permission to send you notifications about your activities and updates."
+      },
+      "splash": {
+        "image": "./assets/images/infisplash.jpg",
+        "backgroundColor": "#FFFFFF",
+        "resizeMode": "contain"
+      }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/app-icon-ios.png",
+          "color": "#ffffff",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "We need access to your microphone to record voice messages for the AI assistant."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "We need access to your microphone to record voice messages for the AI assistant."
+        }
+      ],
+      "expo-video"
+    ],
+    "extra": {
+      "apiBaseUrl": "https://infinet.services",
+      "eas": {
+        "projectId": "79c3c9b0-a5f5-478a-b4e2-8ce383c10c46"
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "package": "services.infinet.hub"
+    }
+  }
+}

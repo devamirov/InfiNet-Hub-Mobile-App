@@ -1,0 +1,80 @@
+{
+  "expo": {
+    "name": "InfiNet",
+    "slug": "infinet-hub",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/app-icon-android.png",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "androidStatusBar": {
+      "barStyle": "dark-content",
+      "backgroundColor": "#FFFFFF"
+    },
+    "splash": {
+      "image": "./assets/images/infisplash.jpg",
+      "backgroundColor": "#FFFFFF",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "bundleIdentifier": "services.infinet.hub",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "We need access to your microphone to record voice messages for the AI assistant.",
+        "NSCameraUsageDescription": "We need access to your camera to take photos for image generation.",
+        "NSPhotoLibraryUsageDescription": "We need access to your photo library to save QR codes and select images.",
+        "NSPhotoLibraryAddUsageDescription": "We need access to save QR codes to your photo library."
+      }
+    },
+    "android": {
+      "package": "services.infinet.hub",
+      "icon": "./assets/images/app-icon-android.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/app-icon-android.png",
+        "backgroundColor": "#FFFFFF",
+        "monochromeImage": "./assets/images/app-icon-android.png"
+      },
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "RECORD_AUDIO",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "versionCode": 32,
+      "splash": {
+        "image": "./assets/images/infisplash.jpg",
+        "backgroundColor": "#FFFFFF",
+        "resizeMode": "contain"
+      }
+    },
+    "extra": {
+      "apiBaseUrl": "https://infinet.services",
+      "eas": {
+        "projectId": "79c3c9b0-a5f5-478a-b4e2-8ce383c10c46"
+      }
+    },
+    "owner": "amirovme",
+    "plugins": [
+      "expo-splash-screen",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/app-icon-android.png",
+          "color": "#ffffff",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "We need access to your microphone to record voice messages for the AI assistant."
+        }
+      ],
+      "expo-video"
+    ]
+  }
+}

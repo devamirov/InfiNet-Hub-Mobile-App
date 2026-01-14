@@ -1,0 +1,53 @@
+PREBUILD INSTRUCTIONS - Regenerate Android Icons
+=================================================
+
+BACKUP COMPLETED ✅
+-------------------
+Location: android.backup/
+All custom files have been backed up successfully.
+
+IMPORTANT FILES BACKED UP:
+--------------------------
+✅ MainActivity.kt (custom window/immersive mode/back button code)
+✅ MainApplication.kt
+✅ build.gradle (custom patchReactNativeFormatCache tasks + configurations)
+✅ proguard-rules.pro (custom ProGuard rules)
+✅ gradle.properties (NDK version, custom settings)
+✅ AndroidManifest.xml (custom permissions/configurations)
+✅ Entire android/ folder (full backup)
+
+STEP 1: RUN PREBUILD (Regenerate Icons)
+---------------------------------------
+Run this command to regenerate Android icons from your new icon file:
+
+cd /Users/amirov/Desktop/Working/google-InfiNetHub
+npx expo prebuild --platform android --clean
+
+This will:
+- Delete the existing android/ folder
+- Regenerate it from app.json
+- Generate NEW icon files from: assets/images/app-icon-android.png (your resized icon)
+- Create fresh MainActivity.kt, build.gradle, etc. (will be restored from backup)
+
+STEP 2: AFTER PREBUILD COMPLETES
+---------------------------------
+Once the prebuild command finishes successfully, run the restore script:
+
+./RESTORE_CUSTOM_FILES.sh
+
+This will restore:
+- Your custom MainActivity.kt code
+- Your custom build.gradle tasks (patchReactNativeFormatCache)
+- Your custom proguard-rules.pro
+- Your custom gradle.properties settings
+
+STEP 3: VERIFY & BUILD
+----------------------
+1. Review android/app/build.gradle to ensure versionCode/versionName are correct
+2. Build your APK/AAB - the new resized icon should now be used
+3. Install on device - icon should appear 10% smaller (90% size)
+
+NOTE ABOUT KEYSTORES:
+---------------------
+- Using Google Play managed signing (no keystore files needed)
+- debug.keystore will be auto-generated (safe to lose)
