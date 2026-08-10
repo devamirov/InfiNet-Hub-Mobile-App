@@ -1,9 +1,12 @@
-# InfiNet Hub Mobile App
+<p align="center">
+  <img src="./assets/InfiNet-Hub-Mobile-App-logo.png" width="180">
+</p>
+
+<h1 align="center">InfiNet Hub Mobile App</h1>
 
 **Type:** Mobile app  
-**Stack:** TypeScript / React Native (see project files)  
+**Stack:** TypeScript / React Native  
 **Live:** Mobile app (no public web demo)  
-**Related:** https://infinet.services  
 
 ## Overview
 InfiNet Hub mobile client.
